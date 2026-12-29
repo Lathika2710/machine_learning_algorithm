@@ -1,0 +1,55 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.naive_bayes import GaussianNB
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Dataset
+X = np.array([
+    [1, 30], [2, 35], [3, 40],
+    [4, 45], [5, 50], [6, 65],
+    [7, 70], [8, 80], [9, 85],
+    [10, 95]
+])
+
+y = np.array([0, 0, 0, 0, 0, 1, 1, 1, 1, 1])
+
+# Split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Create Naive Bayes
+model = GaussianNB()
+
+# Train
+model.fit(X_train, y_train)
+
+# Predict
+predictions = model.predict(X_test)
+
+print("Actual:", y_test)
+print("Predicted:", predictions)
+
+print("Accuracy:", accuracy_score(y_test, predictions) * 100)
+
+# New student
+new_student = [[7, 75]]
+
+result = model.predict(new_student)
+
+probability = model.predict_proba(new_student)
+
+print("Prediction:", "Pass" if result[0] == 1 else "Fail")
+
+print("Class Probabilities:", probability)
+
+# Graph
+plt.scatter(X[:, 0], X[:, 1], c=y, cmap='coolwarm')
+
+plt.xlabel("Study Hours")
+plt.ylabel("Previous Marks")
+plt.title("Naive Bayes Classification")
+
+plt.show()
